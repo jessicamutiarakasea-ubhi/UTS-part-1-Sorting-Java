@@ -1,14 +1,11 @@
 Program Java untuk membaca data mahasiswa dari file lalu mengurutkan berdasarkan nilai (descending) menggunakan:
 
-Bubble Sort
+1.Bubble Sort
 
-Insertion Sort
+2.Insertion Sort
 
-Selection Sort
+3.Selection Sort
 
-Output:
-Data awal
-
-Iterasi (1–9)
-
+Outputnya:Data awal,
+Iterasi (1–9),
 Hasil tiap sorting
