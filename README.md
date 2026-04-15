@@ -1,4 +1,4 @@
-Program Java untuk membaca data mahasiswa dari file CSV lalu mengurutkan berdasarkan nilai (descending) menggunakan:
+Program Java untuk membaca data mahasiswa dari file lalu mengurutkan berdasarkan nilai (descending) menggunakan:
 Bubble Sort
 Insertion Sort
 Selection Sort
