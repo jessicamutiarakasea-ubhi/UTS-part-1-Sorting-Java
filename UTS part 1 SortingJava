@@ -1,0 +1,134 @@
+class Mahasiswa {
+    String nama, nim;
+    int nilai;
+
+    Mahasiswa(String nama, String nim, int nilai) {
+        this.nama = nama;
+        this.nim = nim;
+        this.nilai = nilai;
+    }
+}
+
+public class UTS_SortingLengkap {
+
+    // ===== PRINT DATA =====
+    static void tampilTabel(Mahasiswa[] data) {
+        System.out.println("No\tNama\t\t\tNIM\t\tNilai");
+        for (int i = 0; i < data.length; i++) {
+            System.out.printf("%d\t%-20s\t%s\t%d\n",
+                    i + 1,
+                    data[i].nama,
+                    data[i].nim,
+                    data[i].nilai);
+        }
+    }
+
+    // ===== PRINT NILAI =====
+    static void tampilNilai(Mahasiswa[] data) {
+        for (Mahasiswa m : data) {
+            System.out.print(m.nilai + " ");
+        }
+        System.out.println();
+    }
+
+    // ===== BUBBLE SORT =====
+    static void bubble(Mahasiswa[] data) {
+        System.out.println("\n=== BUBBLE SORT ===");
+
+        for (int i = 0; i < data.length - 1; i++) {
+            for (int j = 0; j < data.length - i - 1; j++) {
+                if (data[j].nilai < data[j + 1].nilai) {
+                    Mahasiswa tmp = data[j];
+                    data[j] = data[j + 1];
+                    data[j + 1] = tmp;
+                }
+            }
+
+            System.out.print("Iterasi " + (i + 1) + ": ");
+            tampilNilai(data);
+
+            if (i == 8) break;
+        }
+
+        System.out.println("\nHasil Bubble:");
+        tampilTabel(data);
+    }
+
+    // ===== INSERTION SORT =====
+    static void insertion(Mahasiswa[] data) {
+        System.out.println("\n=== INSERTION SORT ===");
+
+        for (int i = 1; i < data.length; i++) {
+            Mahasiswa key = data[i];
+            int j = i - 1;
+
+            while (j >= 0 && data[j].nilai < key.nilai) {
+                data[j + 1] = data[j];
+                j--;
+            }
+            data[j + 1] = key;
+
+            System.out.print("Iterasi " + i + ": ");
+            tampilNilai(data);
+
+            if (i == 9) break;
+        }
+
+        System.out.println("\nHasil Insertion:");
+        tampilTabel(data);
+    }
+
+    // ===== SELECTION SORT =====
+    static void selection(Mahasiswa[] data) {
+        System.out.println("\n=== SELECTION SORT ===");
+
+        for (int i = 0; i < data.length; i++) {
+            int maxIdx = i;
+
+            for (int j = i + 1; j < data.length; j++) {
+                if (data[j].nilai > data[maxIdx].nilai) {
+                    maxIdx = j;
+                }
+            }
+
+            Mahasiswa temp = data[i];
+            data[i] = data[maxIdx];
+            data[maxIdx] = temp;
+
+            System.out.print("Iterasi " + (i + 1) + ": ");
+            tampilNilai(data);
+
+            if (i == 8) break;
+        }
+
+        System.out.println("\nHasil Selection:");
+        tampilTabel(data);
+    }
+
+    public static void main(String[] args) {
+
+        Mahasiswa[] data = {
+                new Mahasiswa("Andi Pratama", "2201012345", 85),
+                new Mahasiswa("Sinta Dewi Lestari", "2201012567", 92),
+                new Mahasiswa("Budi Santoso", "2201012789", 78),
+                new Mahasiswa("Rina Ayu Putri", "2201012910", 88),
+                new Mahasiswa("Eko Wijaya", "2201013034", 65),
+                new Mahasiswa("Maya Sari", "2201013256", 95),
+                new Mahasiswa("Dimas Prakoso", "2201013478", 72),
+                new Mahasiswa("Nadia Safira", "2201013690", 81),
+                new Mahasiswa("Rizky Aditya", "2201013812", 90),
+                new Mahasiswa("Putri Nirmala", "2201014035", 76)
+        };
+
+        System.out.println("=== DATA AWAL ===");
+        tampilTabel(data);
+
+        Mahasiswa[] b = data.clone();
+        Mahasiswa[] i = data.clone();
+        Mahasiswa[] s = data.clone();
+
+        bubble(b);
+        insertion(i);
+        selection(s);
+    }
+}
