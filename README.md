@@ -5,5 +5,5 @@ Selection Sort
 
 Output:
 Data awal
-Iterasi (1–9, nilai saja)
+Iterasi (1–9)
 Hasil tiap sorting
